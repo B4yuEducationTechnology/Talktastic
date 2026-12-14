@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalkTastic | Speaking English Community Indonesia</title>
+  <meta
+    name="description"
+    content="TalkTastic by Speaking English Community — weekly English conversation topics, printable Theme Cards, and Indonesian-friendly vocabulary flashcards. Every Saturday 20:15–21:15 WIB on Google Meet."
+  />
+  <meta property="og:title" content="TalkTastic — Where Talks Turn Fantastic" />
+  <meta
+    property="og:description"
+    content="Weekly English conversation topics, Theme Cards, and vocabulary flashcards for Indonesian learners. Every Saturday 20:15–21:15 WIB on Google Meet."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/webp" href="assets/talktastic-logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#weekly">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#weekly" class="brand-lockup" aria-label="TalkTastic Home">
+        <img src="assets/talktastic-logo.webp" alt="TalkTastic Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">TalkTast!c</span>
+          <span class="brand-sub">Speaking English Community</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#weekly" data-i18n="navWeekly">This Week</a>
+        <a href="#generator" data-i18n="navGenerator">Topic Generator</a>
+        <a href="#flashcards" data-i18n="navFlashcards">Flashcards</a>
+        <a href="#archive" data-i18n="navArchive">Archive</a>
+        <a href="#how-it-works" data-i18n="navHowItWorks">How It Works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="pill-btn pill-ghost" id="langToggleBtn" title="Switch UI Language (EN / ID)">
+          <span id="langBadge">EN</span>
+        </button>
+        <button type="button" class="pill-btn pill-ghost icon-only" id="themeToggleBtn" aria-label="Toggle light or dark mode" title="Toggle Light/Dark Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button type="button" class="pill-btn pill-primary" id="navJoinMeetBtn" data-i18n="joinMeetBtn">
+          Join Saturday Meet
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Live Saturday Countdown -->
+    <section class="hero-section dot-bg" id="weekly">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="community-pill">
+            <img src="assets/sec-logo.webp" alt="Speaking English Community" class="community-pill-logo" />
+            <span data-i18n="heroBadge">Free Weekly Community · Indonesia</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="heroTitlePrefix">Where Talks Turn</span>
+            <span class="accent-highlight">Fantastic</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Practice real-world English in a warm, judgment-free circle every Saturday night. Pick this week's topic, learn key vocabulary with Bahasa Indonesia flashcards, and join us live on Google Meet.
+          </p>
+
+          <!-- Live Saturday Countdown Widget -->
+          <div class="countdown-card" aria-live="polite">
+            <div class="countdown-header">
+              <div class="schedule-label">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="sessionStatusBadge">Next Saturday Session</span>
+              </div>
+              <span class="schedule-time-pill">Sat · 20:15 – 21:15 WIB</span>
+            </div>
+
+            <div class="countdown-grid" id="countdownGrid">
+              <div class="count-box">
+                <span class="count-num mono" id="countdownDays">00</span>
+                <span class="count-unit" data-i18n="unitDays">Days</span>
+              </div>
+              <div class="count-sep">:</div>
+              <div class="count-box">
+                <span class="count-num mono" id="countdownHours">00</span>
+                <span class="count-unit" data-i18n="unitHours">Hours</span>
+              </div>
+              <div class="count-sep">:</div>
+              <div class="count-box">
+                <span class="count-num mono" id="countdownMins">00</span>
+                <span class="count-unit" data-i18n="unitMins">Mins</span>
+              </div>
+              <div class="count-sep">:</div>
+              <div class="count-box">
+                <span class="count-num mono" id="countdownSecs">00</span>
+                <span class="count-unit" data-i18n="unitSecs">Secs</span>
+              </div>
+            </div>
+
+            <div class="countdown-meta">
+              <span id="localTimeText">Local time: Saturday, 20:15 – 21:15 WIB</span>
+              <span class="mono" id="wibClockText">WIB --:--</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroStudyBtn" data-i18n="heroStudyCta">
+              Study This Week's Flashcards
+            </button>
+            <button type="button" class="btn btn-secondary" id="heroMeetBtn" data-i18n="joinMeetBtn">
+              Join Saturday Meet
+            </button>
+            <button type="button" class="btn btn-outline" id="heroWaBtn" data-i18n="joinWaBtn">
+              Join WhatsApp Group
+            </button>
+            <button type="button" class="btn btn-outline" id="heroCalendarBtn" data-i18n="addCalendarCta">
+              + Google Calendar
+            </button>
+            <button type="button" class="btn btn-outline" id="heroHostBtn" data-i18n="hostModeBtn">
+              Host Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Official Theme Card Preview -->
+        <div class="hero-card-wrap">
+          <div class="theme-card-stage">
+            <div class="theme-card-official" id="heroThemeCard">
+              <div class="tc-top-bar">
+                <div class="tc-sec-pill">
+                  <img src="assets/sec-logo.webp" alt="Speaking English Community" />
+                </div>
+                <div class="tc-ribbon">
+                  <span class="tc-hex" aria-hidden="true"></span>
+                  <span>Theme Card <strong id="heroCardNumber">#25</strong></span>
+                </div>
+                <div class="tc-tt-badge">
+                  <img src="assets/talktastic-logo.webp" alt="TalkTastic" />
+                </div>
+              </div>
+
+              <div class="tc-inner-panel">
+                <div class="tc-content-col">
+                  <div class="tc-meta-row">
+                    <span class="tc-week-tag" data-i18n="thisWeeksTopic">THIS WEEK'S TOPIC</span>
+                  </div>
+                  <h2 class="tc-title" id="heroCardTitle">Taking Breaks</h2>
+                  <ul class="tc-questions" id="heroCardQuestions"></ul>
+                </div>
+                <div class="tc-emblem-col">
+                  <div class="tc-emblem-circle">
+                    <span id="heroCardIcon" role="img" aria-label="Topic icon">🧘</span>
+                  </div>
+                  <div class="tc-guest-pill" id="heroCardGuest" hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card-actions">
+            <button type="button" class="mini-action-btn" id="heroDownloadPngBtn">
+              ⬇ <span data-i18n="downloadPngBtn">Download PNG</span>
+            </button>
+            <button type="button" class="mini-action-btn" id="heroCopyWaBtn">
+              📋 <span data-i18n="copyWaBtn">Copy WhatsApp Invite</span>
+            </button>
+            <button type="button" class="mini-action-btn" id="heroShuffleBtn">
+              🎲 <span data-i18n="tryAnotherBtn">Try Another Topic</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Weekly Topic & Question Generator -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="genEyebrow">FOR HOSTS & VOLUNTEERS</span>
+            <h2 class="section-title" data-i18n="genTitle">Weekly Topic &amp; Question Generator</h2>
+            <p class="section-desc" data-i18n="genDesc">
+              Pick or shuffle a topic for Saturday night, mix in bonus follow-up questions, export an official 1920×1080 Theme Card PNG, or copy the WhatsApp announcement in one click.
+            </p>
+          </div>
+          <div class="mode-switch">
+            <button type="button" class="tab-btn active" id="tabGenerateTopic" data-i18n="tabGenerate">Generate &amp; Customize</button>
+            <button type="button" class="tab-btn" id="tabCreateCustom" data-i18n="tabCustom">+ Create Custom Topic</button>
+          </div>
+        </div>
+
+        <!-- Generator Filter Bar -->
+        <div class="generator-controls card-surface" id="generatorControlsPanel">
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterCategory">Category:</span>
+            <div class="pill-group" id="categoryFilterPills">
+              <button type="button" class="filter-pill active" data-category="all">All</button>
+              <button type="button" class="filter-pill" data-category="everyday">Everyday</button>
+              <button type="button" class="filter-pill" data-category="reflective">Reflective</button>
+              <button type="button" class="filter-pill" data-category="fun">Fun</button>
+              <button type="button" class="filter-pill" data-category="culture">Culture</button>
+              <button type="button" class="filter-pill" data-category="debate">Debate</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterLevel">Level:</span>
+            <div class="pill-group" id="levelFilterPills">
+              <button type="button" class="filter-pill active" data-level="all">All</button>
+              <button type="button" class="filter-pill" data-level="A2-B1">A2–B1</button>
+              <button type="button" class="filter-pill" data-level="B1-B2">B1–B2</button>
+              <button type="button" class="filter-pill" data-level="B2+">B2+</button>
+            </div>
+          </div>
+
+          <div class="generator-actions-bar">
+            <label class="checkbox-label">
+              <input type="checkbox" id="hideUsedToggle" />
+              <span data-i18n="hideUsedLabel">Hide already-used topics</span>
+            </label>
+            <div class="gen-btn-pair">
+              <button type="button" class="btn btn-primary" id="generateRandomBtn">
+                🎲 <span data-i18n="generateRandomBtn">Generate Random Topic</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" id="resetUsedBtn" data-i18n="resetUsedBtn">
+                Reset Used
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Topic Creator Drawer -->
+        <div class="custom-topic-panel card-surface" id="customTopicPanel" hidden>
+          <div class="panel-header-row">
+            <h3 data-i18n="customPanelTitle">Create a Custom Weekly Topic</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="autoGenQuestionsBtn">
+              ✨ <span data-i18n="autoGenBtn">Auto-Generate Questions &amp; Starter Vocab</span>
+            </button>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span data-i18n="customTitleLabel">Topic Title (English) *</span>
+              <input type="text" id="customTitleInput" placeholder="e.g. Midnight Cravings & Late-Night Habits" maxlength="80" />
+            </label>
+            <label class="field">
+              <span data-i18n="customTitleIdLabel">Bahasa Indonesia Subtitle (optional)</span>
+              <input type="text" id="customTitleIdInput" placeholder="e.g. Ngemil Tengah Malam & Kebiasaan Begadang" maxlength="90" />
+            </label>
+            <label class="field">
+              <span data-i18n="customCategoryLabel">Category</span>
+              <select id="customCategorySelect">
+                <option value="everyday">Everyday</option>
+                <option value="reflective">Reflective</option>
+                <option value="fun">Fun</option>
+                <option value="culture">Culture</option>
+                <option value="debate">Debate</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="customLevelLabel">Target Level</span>
+              <select id="customLevelSelect">
+                <option value="A2-B1">A2–B1 (Beginner–Intermediate)</option>
+                <option value="B1-B2" selected>B1–B2 (Intermediate)</option>
+                <option value="B2+">B2+ (Upper Intermediate)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="customGuestLabel">Special Guest (optional)</span>
+              <input type="text" id="customGuestInput" placeholder="e.g. Raka · Bandung" maxlength="40" />
+            </label>
+            <label class="field">
+              <span data-i18n="customIconLabel">Card Emoji / Icon</span>
+              <input type="text" id="customIconInput" value="💬" maxlength="4" />
+            </label>
+          </div>
+          <label class="field field-full">
+            <span data-i18n="customQuestionsLabel">Discussion Questions (one per line, up to 5 shown on Theme Card)</span>
+            <textarea id="customQuestionsInput" rows="5" placeholder="Enter 3 to 5 conversation questions, one per line..."></textarea>
+          </label>
+          <div class="form-footer">
+            <button type="button" class="btn btn-outline" id="cancelCustomTopicBtn" data-i18n="cancelBtn">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveCustomTopicBtn" data-i18n="saveCustomBtn">Save &amp; Load Topic</button>
+          </div>
+        </div>
+
+        <!-- Active Topic Workspace -->
+        <div class="workspace-grid">
+          <!-- Left: Live Theme Card + Export Toolbar -->
+          <div class="workspace-left">
+            <div class="theme-card-official theme-card-compact" id="genThemeCard">
+              <div class="tc-top-bar">
+                <div class="tc-sec-pill">
+                  <img src="assets/sec-logo.webp" alt="Speaking English Community" />
+                </div>
+                <div class="tc-ribbon">
+                  <span class="tc-hex" aria-hidden="true"></span>
+                  <span>Theme Card <strong id="genCardNumber">#25</strong></span>
+                </div>
+                <div class="tc-tt-badge">
+                  <img src="assets/talktastic-logo.webp" alt="TalkTastic" />
+                </div>
+              </div>
+
+              <div class="tc-inner-panel">
+                <div class="tc-content-col">
+                  <div class="tc-badges-row">
+                    <span class="tc-badge-soft" id="genCardCategory">Everyday</span>
+                    <span class="tc-badge-soft mono" id="genCardLevel">A2-B1</span>
+                    <span class="tc-badge-used" id="genCardUsedBadge" hidden>✓ Used</span>
+                  </div>
+                  <h3 class="tc-title" id="genCardTitle">Taking Breaks</h3>
+                  <p class="tc-title-id" id="genCardTitleId">Mengambil Waktu Istirahat</p>
+                  <ul class="tc-questions" id="genCardQuestions"></ul>
+                </div>
+                <div class="tc-emblem-col">
+                  <div class="tc-emblem-circle">
+                    <span id="genCardIcon" role="img" aria-label="Topic icon">🧘</span>
+                  </div>
+                  <div class="tc-guest-pill" id="genCardGuest" hidden></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="export-toolbar card-surface">
+              <button type="button" class="btn btn-primary" id="downloadCardPngBtn">
+                ⬇ <span data-i18n="downloadCardPng">Download Theme Card (PNG)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="copyWhatsAppBtn">
+                💬 <span data-i18n="copyWaAnnouncement">Copy WhatsApp Announcement</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="openHostModeBtn">
+                🖥️ <span data-i18n="hostModeBtn">Google Meet Host Mode</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="toggleUsedBtn">
+                ✓ <span data-i18n="markUsedBtn">Mark as Used</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="copyShareLinkBtn">
+                🔗 <span data-i18n="shareLinkBtn">Share Link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Question Customizer & Speaking Starters -->
+          <div class="workspace-right card-surface">
+            <div class="panel-header-row">
+              <h3><span data-i18n="questionsHeading">Discussion Questions</span></h3>
+              <div class="inline-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="mixBonusBtn">
+                  🔀 <span data-i18n="mixBonusBtn">Mix Bonus Questions</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="restoreQuestionsBtn" data-i18n="restoreBtn">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <ol class="editable-questions-list" id="activeQuestionsList"></ol>
+
+            <form class="add-question-form" id="addQuestionForm">
+              <input
+                type="text"
+                id="addQuestionInput"
+                placeholder="Add a custom follow-up question..."
+                maxlength="140"
+              />
+              <button type="submit" class="btn btn-secondary btn-sm" id="addQuestionBtn" data-i18n="addBtn">+ Add</button>
+            </form>
+
+            <div class="starters-box">
+              <div class="panel-header-row">
+                <h4>🗣️ <span data-i18n="startersHeading">Speaking Starters (How to Begin Answering)</span></h4>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggleStarterIdBtn">
+                  <span data-i18n="toggleIdHints">Hide ID hints</span>
+                </button>
+              </div>
+              <ul class="starters-list" id="startersList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Topic-Linked Vocabulary Flashcards for Indonesians -->
+    <section class="section section-tinted" id="flashcards">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="vocabEyebrow">PRE-SESSION PREP FOR INDONESIANS</span>
+            <h2 class="section-title" data-i18n="vocabTitle">Topic Vocabulary Flashcards</h2>
+            <p class="section-desc" data-i18n="vocabDesc">
+              Learn natural expressions, pronunciation (IPA + audio), and Bahasa Indonesia meanings tailored to the active topic — so you never freeze mid-sentence on Saturday night.
+            </p>
+          </div>
+          <div class="deck-switcher-box card-surface">
+            <label for="flashcardTopicSelect" class="filter-label" data-i18n="activeDeckLabel">Active Deck:</label>
+            <select id="flashcardTopicSelect" class="deck-select"></select>
+          </div>
+        </div>
+
+        <!-- Progress & Mode Tabs -->
+        <div class="vocab-toolbar card-surface">
+          <div class="vocab-tabs" id="vocabModeTabs" role="tablist">
+            <button type="button" class="tab-btn active" data-mode="flip" role="tab" aria-selected="true" data-i18n="modeFlip">Flip Cards</button>
+            <button type="button" class="tab-btn" data-mode="quiz" role="tab" aria-selected="false" data-i18n="modeQuiz">Quick Quiz</button>
+            <button type="button" class="tab-btn" data-mode="cheatsheet" role="tab" aria-selected="false" data-i18n="modeCheatsheet">Meet Cheat Sheet</button>
+            <button type="button" class="tab-btn" data-mode="add" role="tab" aria-selected="false" data-i18n="modeAddCard">+ Add Card</button>
+          </div>
+
+          <div class="vocab-progress-wrap">
+            <span class="vocab-stats mono" id="vocabStatsText">0 / 8 mastered</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="vocabProgressBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 1: 3D Flip Flashcards -->
+        <div class="vocab-panel" id="panelFlip">
+          <div class="flip-top-controls">
+            <span class="card-pos mono" id="cardPositionText">Card 1 of 8</span>
+            <div class="flip-right-controls">
+              <label class="checkbox-label">
+                <input type="checkbox" id="focusUnmasteredToggle" />
+                <span data-i18n="focusUnmastered">Focus on Unmastered</span>
+              </label>
+              <button type="button" class="btn btn-outline btn-sm" id="shuffleCardsBtn">🔀 <span data-i18n="shuffleBtn">Shuffle</span></button>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetMasteryBtn" data-i18n="resetProgressBtn">Reset Progress</button>
+            </div>
+          </div>
+
+          <div class="flashcard-stage">
+            <div class="flashcard-3d" id="flashcard3d" tabindex="0" role="button" aria-label="Flip vocabulary flashcard">
+              <!-- Front Face -->
+              <div class="fc-face fc-front">
+                <div class="fc-face-top">
+                  <div class="fc-tags">
+                    <span class="fc-pill fc-cefr mono" id="fcCefr">B1</span>
+                    <span class="fc-pill fc-pos" id="fcPos">verb</span>
+                  </div>
+                  <span class="fc-mastery-badge" id="fcMasteryBadge">New</span>
+                </div>
+
+                <div class="fc-main">
+                  <h3 class="fc-word" id="fcWord">unwind</h3>
+                  <p class="fc-ipa mono" id="fcIpa">/ˌʌnˈwaɪnd/</p>
+                  <div class="fc-audio-row">
+                    <button type="button" class="audio-btn" id="fcSpeakNormalBtn">
+                      🔊 <span data-i18n="listenBtn">Listen</span>
+                    </button>
+                    <button type="button" class="audio-btn audio-slow" id="fcSpeakSlowBtn">
+                      🐢 <span data-i18n="slowBtn">Slow 0.75×</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="fc-hint" data-i18n="flipHint">Click card or press Space to reveal Bahasa Indonesia &amp; example</div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="fc-face fc-back">
+                <div class="fc-face-top">
+                  <span class="fc-word-small" id="fcWordBack">unwind</span>
+                  <span class="fc-pill fc-id-tag">Bahasa Indonesia</span>
+                </div>
+
+                <div class="fc-back-body">
+                  <p class="fc-meaning-id" id="fcIdMeaning">melepas penat / bersantai</p>
+
+                  <div class="fc-tip-box">
+                    <span class="fc-tip-label">💡 <span data-i18n="indoTipLabel">Tips untuk Pembelajar Indonesia:</span></span>
+                    <p id="fcTip">Lebih natural daripada bilang 'make myself relax'.</p>
+                  </div>
+
+                  <div class="fc-example-box">
+                    <div class="fc-example-head">
+                      <span class="fc-ex-label" data-i18n="exampleLabel">In a sentence:</span>
+                      <button type="button" class="audio-btn audio-xs" id="fcSpeakExampleBtn">🔊 Play</button>
+                    </div>
+                    <p class="fc-example-en" id="fcExample">I like to unwind with a cup of hot tea after a long week.</p>
+                    <p class="fc-example-id" id="fcExampleId">Aku suka melepas penat dengan secangkir teh hangat.</p>
+                  </div>
+                </div>
+
+                <div class="fc-hint" data-i18n="flipBackHint">Click or press Space to flip back</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <div class="nav-card-btns">
+              <button type="button" class="btn btn-outline" id="prevCardBtn">← <span data-i18n="prevBtn">Prev</span></button>
+              <button type="button" class="btn btn-secondary" id="flipCardBtn">↻ <span data-i18n="flipBtn">Flip Card</span></button>
+              <button type="button" class="btn btn-outline" id="nextCardBtn"><span data-i18n="nextBtn">Next</span> →</button>
+            </div>
+
+            <div class="confidence-row">
+              <button type="button" class="rate-btn rate-1" id="rateLearningBtn">
+                <span class="rate-key mono">1</span> <span data-i18n="rateLearning">Still Learning</span>
+              </button>
+              <button type="button" class="rate-btn rate-2" id="rateAlmostBtn">
+                <span class="rate-key mono">2</span> <span data-i18n="rateAlmost">Getting There</span>
+              </button>
+              <button type="button" class="rate-btn rate-3" id="rateMasteredBtn">
+                <span class="rate-key mono">3</span> <span data-i18n="rateMastered">Mastered ✓</span>
+              </button>
+            </div>
+
+            <p class="shortcut-legend mono" data-i18n="shortcutLegend">
+              Shortcuts: Space = Flip · ← / → = Prev / Next · A = Listen · 1 / 2 / 3 = Confidence
+            </p>
+          </div>
+        </div>
+
+        <!-- Mode 2: Quick Quiz -->
+        <div class="vocab-panel card-surface quiz-panel" id="panelQuiz" hidden>
+          <div class="quiz-header">
+            <span class="mono" id="quizProgressText">Question 1 of 5</span>
+            <span class="quiz-score-pill mono" id="quizScoreBadge">Score: 0</span>
+          </div>
+          <h3 class="quiz-prompt" id="quizPrompt">What does "unwind" mean in Bahasa Indonesia?</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback" hidden></div>
+          <div class="quiz-actions">
+            <button type="button" class="btn btn-primary" id="quizNextBtn" hidden data-i18n="nextQuestionBtn">Next Question →</button>
+            <button type="button" class="btn btn-secondary" id="quizRestartBtn" hidden data-i18n="retakeQuizBtn">Retake Quiz</button>
+          </div>
+        </div>
+
+        <!-- Mode 3: Meet Cheat Sheet -->
+        <div class="vocab-panel" id="panelCheatsheet" hidden>
+          <div class="cheatsheet-banner card-surface">
+            <p data-i18n="cheatsheetTip">
+              Keep this tab open on your phone or second window during Saturday's Google Meet call for quick inspiration!
+            </p>
+          </div>
+          <div class="cheatsheet-grid" id="cheatsheetGrid"></div>
+        </div>
+
+        <!-- Mode 4: Add Custom Flashcard -->
+        <div class="vocab-panel card-surface add-card-panel" id="panelAddCard" hidden>
+          <h3 data-i18n="addCardTitle">Add Custom Vocabulary Card to Current Topic</h3>
+          <form id="addCardForm" class="form-grid">
+            <label class="field">
+              <span>English Word / Phrase *</span>
+              <input type="text" id="newCardWord" required placeholder="e.g. recharge my battery" maxlength="60" />
+            </label>
+            <label class="field">
+              <span>Part of Speech</span>
+              <select id="newCardPos">
+                <option value="noun">noun</option>
+                <option value="verb">verb</option>
+                <option value="adjective">adjective</option>
+                <option value="phrasal verb">phrasal verb</option>
+                <option value="idiom">idiom</option>
+                <option value="phrase" selected>phrase</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>CEFR Level</span>
+              <select id="newCardCefr">
+                <option value="A2">A2</option>
+                <option value="B1" selected>B1</option>
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>IPA Pronunciation (optional)</span>
+              <input type="text" id="newCardIpa" placeholder="/ˌriːˈtʃɑːrdʒ/" maxlength="50" />
+            </label>
+            <label class="field field-full">
+              <span>Bahasa Indonesia Meaning *</span>
+              <input type="text" id="newCardMeaning" required placeholder="e.g. mengisi ulang tenaga setelah lelah" maxlength="100" />
+            </label>
+            <label class="field field-full">
+              <span>Indonesian Learner Tip (optional)</span>
+              <input type="text" id="newCardTip" placeholder="e.g. Lebih santai dan umum dipakai saat ngobrol." maxlength="140" />
+            </label>
+            <label class="field field-full">
+              <span>Example Sentence (English) *</span>
+              <input type="text" id="newCardExample" required placeholder="e.g. I need a quiet Sunday to recharge my social battery." maxlength="180" />
+            </label>
+            <label class="field field-full">
+              <span>Example Translation (Bahasa Indonesia)</span>
+              <input type="text" id="newCardExampleId" placeholder="e.g. Aku butuh hari Minggu yang tenang untuk isi ulang energi sosialku." maxlength="180" />
+            </label>
+            <div class="form-footer field-full">
+              <button type="submit" class="btn btn-primary" id="saveCustomCardBtn" data-i18n="saveCardBtn">Save Flashcard</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Official Theme Card Archive & YouTube Sessions -->
+    <section class="section" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" data-i18n="archiveEyebrow">THEME CARD LIBRARY</span>
+            <h2 class="section-title" data-i18n="archiveTitle">Official Cards &amp; Topic Archive</h2>
+            <p class="section-desc" data-i18n="archiveDesc">
+              Browse all 31 official TalkTastic topics from past sessions plus 10 fresh weekly decks. Click any card to load its Theme Card and vocabulary flashcards instantly.
+            </p>
+          </div>
+          <span class="archive-count-pill mono" id="archiveCountText">41 topics</span>
+        </div>
+
+        <!-- YouTube Playlist Banner -->
+        <div class="youtube-banner card-surface">
+          <div class="yt-banner-info">
+            <span class="yt-badge">▶ YouTube Archive</span>
+            <h3 data-i18n="ytBannerTitle">Watch Real TalkTastic Saturday Sessions</h3>
+            <p data-i18n="ytBannerDesc">
+              Curious what a Saturday session feels like? Watch 19+ recorded community discussions featuring Indonesian learners and international guests on the official Speaking English Community playlist.
+            </p>
+          </div>
+          <div class="yt-banner-actions">
+            <a
+              id="ytPlaylistLink"
+              href="https://youtube.com/playlist?list=PLjbaRD0N3eB2ut_zp4RLpiQkdc9M9qqW4"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-i18n="ytWatchPlaylist"
+            >
+              Open TalkTastic Playlist ↗
+            </a>
+            <a
+              id="ytChannelLink"
+              href="https://www.youtube.com/@speakingenglishcommunity"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="ytVisitChannel"
+            >
+              YouTube Channel ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="archive-controls">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="archiveSearchInput" placeholder="Search topics, questions, or vocab (e.g. coffee, dreams, B1)..." />
+          </div>
+          <div class="pill-group" id="archiveFilterPills">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="official">Official Cards</button>
+            <button type="button" class="filter-pill" data-filter="fresh">New Ideas</button>
+            <button type="button" class="filter-pill" data-filter="youtube">With YouTube</button>
+            <button type="button" class="filter-pill" data-filter="unused">Unused</button>
+            <button type="button" class="filter-pill" data-filter="custom">Custom</button>
+          </div>
+        </div>
+
+        <div class="archive-grid" id="archiveGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: How Saturday Sessions Work -->
+    <section class="section section-tinted" id="how-it-works">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow" data-i18n="howEyebrow">EVERY SATURDAY · 20:15 – 21:15 WIB</span>
+          <h2 class="section-title" data-i18n="howTitle">How TalkTastic Works</h2>
+          <p class="section-desc" data-i18n="howDesc">
+            One simple weekly rhythm designed so Indonesians feel prepared, relaxed, and excited to speak English.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card card-surface">
+            <div class="step-num mono">01</div>
+            <h3 data-i18n="step1Title">Prep 5 Minutes with Flashcards</h3>
+            <p data-i18n="step1Desc">
+              Check this week's Theme Card and flip through 8 curated vocabulary flashcards with IPA pronunciation, audio, and Bahasa Indonesia meanings before Saturday night.
+            </p>
+          </article>
+
+          <article class="step-card card-surface">
+            <div class="step-num mono">02</div>
+            <h3 data-i18n="step2Title">Hop Into Google Meet at 20:15 WIB</h3>
+            <p data-i18n="step2Desc">
+              Join our friendly 1-hour community call every Saturday (20:15 – 21:15 West Indonesia Time). Cameras are welcome, and shy beginners can start slow.
+            </p>
+          </article>
+
+          <article class="step-card card-surface">
+            <div class="step-num mono">03</div>
+            <h3 data-i18n="step3Title">Speak Without Fear of Mistakes</h3>
+            <p data-i18n="step3Desc">
+              Volunteers guide the room through the Theme Card questions with a fair turn timer, speaking starters, and warm encouragement — fluency grows through real connection.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logos">
+          <img src="assets/sec-logo.webp" alt="Speaking English Community" class="footer-sec-logo" />
+          <img src="assets/talktastic-logo.webp" alt="TalkTastic" class="footer-tt-logo" />
+        </div>
+        <p class="footer-tagline">
+          <strong>TalkTast!c</strong> — Where Talks Turn Fantastic · Voice Chats, Diverse Topics, Endless Fun!
+        </p>
+        <p class="footer-schedule">Every Saturday · 20:15 – 21:15 WIB (UTC+7) · Google Meet</p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 data-i18n="footerQuickLinks">Quick Links</h4>
+        <a href="#weekly">This Week's Topic</a>
+        <a href="#generator">Topic &amp; Question Generator</a>
+        <a href="#flashcards">Vocab Flashcards</a>
+        <a href="#archive">Theme Card Archive</a>
+      </div>
+
+      <div class="footer-links-col">
+        <h4 data-i18n="footerCommunity">Community &amp; Host Tools</h4>
+        <a href="https://youtube.com/playlist?list=PLjbaRD0N3eB2ut_zp4RLpiQkdc9M9qqW4" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
+        <a href="https://www.youtube.com/@speakingenglishcommunity" target="_blank" rel="noopener noreferrer">Speaking English Community ↗</a>
+        <button type="button" class="footer-link-btn" id="footerWaBtn" data-i18n="joinWaBtn">Join WhatsApp Group</button>
+        <button type="button" class="footer-link-btn" id="openSetupModalBtn" data-i18n="volunteerSetupBtn">⚙ Volunteer Setup (Meet &amp; WA Links)</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Meet Host Presenter Mode Modal -->
+  <div class="host-overlay" id="hostModeModal" hidden role="dialog" aria-modal="true" aria-labelledby="hostTopicTitle">
+    <div class="host-shell">
+      <div class="host-topbar">
+        <div class="host-brand-mini">
+          <img src="assets/talktastic-logo.webp" alt="TalkTastic" />
+          <span class="host-badge" id="hostTopicBadge">Theme Card #25</span>
+          <span class="host-schedule-tag">Saturday · 20:15 – 21:15 WIB</span>
+        </div>
+        <div class="host-top-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="hostVocabDrawerToggle">
+            📚 <span data-i18n="hostShowVocab">Vocab &amp; Starters</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="closeHostModeBtn">✕ Exit Host Mode</button>
+        </div>
+      </div>
+
+      <div class="host-main">
+        <h2 class="host-topic-title" id="hostTopicTitle">Taking Breaks</h2>
+        <div class="host-question-box">
+          <span class="host-q-counter mono" id="hostQuestionCounter">Question 1 of 5</span>
+          <p class="host-question-text" id="hostQuestionText">Do you often take breaks?</p>
+          <div class="host-q-nav">
+            <button type="button" class="btn btn-outline" id="hostPrevQBtn">← Previous</button>
+            <button type="button" class="btn btn-primary" id="hostNextQBtn">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Speaker Turn Timer -->
+        <div class="host-timer-bar">
+          <span class="host-timer-label">⏱️ Speaker Turn Timer:</span>
+          <span class="host-timer-clock mono" id="hostTimerDisplay">02:00</span>
+          <div class="host-timer-presets">
+            <button type="button" class="pill-btn pill-ghost" id="hostTimer1m">1:00</button>
+            <button type="button" class="pill-btn pill-ghost" id="hostTimer2m">2:00</button>
+            <button type="button" class="pill-btn pill-ghost" id="hostTimer3m">3:00</button>
+          </div>
+          <div class="host-timer-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="hostTimerStartBtn">▶ Start</button>
+            <button type="button" class="btn btn-outline btn-sm" id="hostTimerResetBtn">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Vocab & Starters Strip for Screen Share -->
+        <div class="host-vocab-strip" id="hostVocabStrip" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Google Meet Join Modal (for learners when Meet link rotates weekly) -->
+  <div class="modal-backdrop" id="joinMeetModal" hidden role="dialog" aria-modal="true" aria-labelledby="joinMeetModalTitle">
+    <div class="modal-card card-surface">
+      <div class="panel-header-row">
+        <h3 id="joinMeetModalTitle" data-i18n="joinMeetModalTitle">Join Saturday's Google Meet</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeJoinMeetModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-note" data-i18n="joinMeetModalDesc">
+        Our Google Meet link changes every week. Join our Speaking English Community WhatsApp group — we drop the fresh Meet link there every Saturday right before 20:15 WIB!
+      </p>
+      <div class="countdown-meta" style="margin-bottom: 1rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border);">
+        <span>🗓️ Every Saturday · 20:15 – 21:15 WIB (UTC+7)</span>
+      </div>
+      <div class="hero-cta-row" style="margin-bottom: 1rem;">
+        <a
+          id="joinMeetWaLink"
+          href="https://chat.whatsapp.com/BQUOhPG9AlLLbLFy621sri"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          data-i18n="joinMeetWaCta"
+        >
+          Open WhatsApp Group for Meet Link ↗
+        </a>
+        <button type="button" class="btn btn-outline" id="joinMeetCalBtn" data-i18n="addCalendarCta">
+          + Google Calendar
+        </button>
+      </div>
+      <div style="border-top: 1px solid var(--border); padding-top: 0.75rem;">
+        <button type="button" class="footer-link-btn" id="joinMeetHostSetupBtn" data-i18n="joinMeetHostHint">
+          Hosting tonight? Paste this week's Meet link ⚙
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Volunteer Quick-Setup Modal (Meet Link, WhatsApp Link, Pin Topic) -->
+  <div class="modal-backdrop" id="setupModal" hidden role="dialog" aria-modal="true" aria-labelledby="setupModalTitle">
+    <div class="modal-card card-surface">
+      <div class="panel-header-row">
+        <h3 id="setupModalTitle">⚙ Volunteer &amp; Host Setup</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSetupModalBtn" aria-label="Close setup modal">✕</button>
+      </div>
+      <p class="modal-note">
+        Save your Google Meet or WhatsApp Group invite link in this browser for instant testing, or paste them permanently into <code>site/config.js</code> before uploading to Cloudflare Pages.
+      </p>
+      <div class="form-stack">
+        <label class="field">
+          <span>Google Meet URL</span>
+          <input type="url" id="setupMeetInput" placeholder="https://meet.google.com/xxx-yyyy-zzz" />
+        </label>
+        <label class="field">
+          <span>WhatsApp Community / Group URL</span>
+          <input type="url" id="setupWaInput" placeholder="https://chat.whatsapp.com/..." />
+        </label>
+        <label class="field">
+          <span>Pin This Week's Featured Topic (optional)</span>
+          <select id="setupFeaturedSelect">
+            <option value="">Auto-rotate weekly (based on calendar week)</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-ghost" id="clearSetupBtn">Clear Local Overrides</button>
+        <button type="button" class="btn btn-primary" id="saveSetupBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js" defer></script>
+  <script src="data/topics-official.js" defer></script>
+  <script src="data/topics-fresh.js" defer></script>
+  <script src="js/card-exporter.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
