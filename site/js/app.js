@@ -22,26 +22,35 @@
       navFlashcards: "Flashcards",
       navArchive: "Archive",
       navHowItWorks: "How It Works",
+      navHostStudio: "Host Studio",
       joinMeetBtn: "Join Saturday Meet",
-      heroBadge: "Free Weekly Community · Indonesia",
+      heroBadge: "🇮🇩 Free Weekly Community · Every Saturday 20:15 WIB",
       heroTitlePrefix: "Where Talks Turn",
       heroSubtitle:
-        "Practice real-world English in a warm, judgment-free circle every Saturday night. Pick this week's topic, learn key vocabulary with Bahasa Indonesia flashcards, and join us live on Google Meet.",
+        "Practice real-world English in a judgment-free circle every Saturday night. Prep 5 minutes with Bahasa Indonesia flashcards, then jump into Google Meet.",
       unitDays: "Days",
       unitHours: "Hours",
       unitMins: "Mins",
       unitSecs: "Secs",
-      heroStudyCta: "Study This Week's Flashcards",
+      heroStudyCta: "Prep This Week's Flashcards ↓",
+      heroWaCta: "Join WhatsApp Group (Free)",
+      heroMeetLink: "Join Google Meet ↗",
       addCalendarCta: "+ Google Calendar",
       hostModeBtn: "Host Mode",
       thisWeeksTopic: "THIS WEEK'S TOPIC",
       downloadPngBtn: "Download PNG",
       copyWaBtn: "Copy WhatsApp Invite",
+      shareToWaBtn: "Share to WhatsApp",
       tryAnotherBtn: "Try Another Topic",
-      genEyebrow: "FOR HOSTS & VOLUNTEERS",
-      genTitle: "Weekly Topic & Question Generator",
+      statTopics: "Curated Discussion Topics",
+      statVideos: "Recorded Sessions on YouTube",
+      statFree: "Community-Run & Beginner-Friendly",
+      statSchedule: "20:15 – 21:15 WIB on Google Meet",
+      ytEyebrow: "SEE WHAT IT'S REALLY LIKE",
+      genEyebrow: "FOR HOSTS & VOLUNTEERS — MODERATOR WORKSPACE",
+      genTitle: "Host & Moderator Studio",
       genDesc:
-        "Pick or shuffle a topic for Saturday night, mix in bonus follow-up questions, export an official 1920×1080 Theme Card PNG, or copy the WhatsApp announcement in one click.",
+        "Pick or shuffle a topic for Saturday night, customize follow-up questions, export an official 1920×1080 Theme Card PNG, or launch fullscreen Google Meet Host Mode.",
       tabGenerate: "Generate & Customize",
       tabCustom: "+ Create Custom Topic",
       filterCategory: "Category:",
@@ -134,7 +143,9 @@
       joinMeetModalDesc:
         "Our Google Meet link changes every week. Join our Speaking English Community WhatsApp group — we drop the fresh Meet link there every Saturday right before 20:15 WIB!",
       joinMeetWaCta: "Open WhatsApp Group for Meet Link ↗",
-      joinMeetHostHint: "Hosting tonight? Paste this week's Meet link ⚙"
+      joinMeetHostHint: "Hosting tonight? Paste this week's Meet link ⚙",
+      mobilePrepCta: "Prep Flashcards",
+      mobileWaCta: "Join WA Group"
     },
     id: {
       navWeekly: "Minggu Ini",
@@ -142,26 +153,35 @@
       navFlashcards: "Flashcard",
       navArchive: "Arsip Kartu",
       navHowItWorks: "Cara Ikut",
+      navHostStudio: "Studio Host",
       joinMeetBtn: "Gabung Meet Sabtu",
-      heroBadge: "Komunitas Gratis Mingguan · Indonesia",
+      heroBadge: "🇮🇩 Komunitas Gratis Mingguan · Setiap Sabtu 20:15 WIB",
       heroTitlePrefix: "Where Talks Turn",
       heroSubtitle:
-        "Latihan ngobrol bahasa Inggris di komunitas yang ramah dan tanpa menghakimi setiap Sabtu malam. Pilih topik minggu ini, pelajari kosakata dengan flashcard berbahasa Indonesia, lalu gabung di Google Meet.",
+        "Latihan ngobrol bahasa Inggris di lingkaran yang ramah dan tanpa rasa takut dihakimi setiap Sabtu malam. Siapkan 5 menit dengan flashcard Bahasa Indonesia, lalu gabung di Google Meet.",
       unitDays: "Hari",
       unitHours: "Jam",
       unitMins: "Menit",
       unitSecs: "Detik",
-      heroStudyCta: "Pelajari Flashcard Minggu Ini",
+      heroStudyCta: "Pelajari Flashcard Minggu Ini ↓",
+      heroWaCta: "Gabung Grup WhatsApp (Gratis)",
+      heroMeetLink: "Gabung Google Meet ↗",
       addCalendarCta: "+ Google Calendar",
       hostModeBtn: "Mode Host",
       thisWeeksTopic: "TOPIK MINGGU INI",
       downloadPngBtn: "Unduh PNG",
       copyWaBtn: "Salin Undangan WA",
+      shareToWaBtn: "Bagikan ke WhatsApp",
       tryAnotherBtn: "Acak Topik Lain",
-      genEyebrow: "UNTUK HOST & RELAWAN",
-      genTitle: "Generator Topik & Pertanyaan Mingguan",
+      statTopics: "Topik Diskusi Pilihan",
+      statVideos: "Rekaman Sesi di YouTube",
+      statFree: "Gratis & Ramah Pemula",
+      statSchedule: "20:15 – 21:15 WIB di Google Meet",
+      ytEyebrow: "LIHAT SUASANA SESI ASLINYA",
+      genEyebrow: "UNTUK HOST & RELAWAN — RUANG MODERATOR",
+      genTitle: "Studio Host & Moderator",
       genDesc:
-        "Pilih atau acak topik untuk Sabtu malam, campur pertanyaan tambahan, ekspor gambar Theme Card PNG 1920×1080, atau salin pengumuman WhatsApp dalam satu klik.",
+        "Pilih atau acak topik untuk Sabtu malam, atur pertanyaan tambahan, ekspor Theme Card PNG 1920×1080, atau buka Mode Host layar penuh untuk Google Meet.",
       tabGenerate: "Pilih & Kustomisasi",
       tabCustom: "+ Buat Topik Baru",
       filterCategory: "Kategori:",
@@ -254,7 +274,9 @@
       joinMeetModalDesc:
         "Link Google Meet kami berganti setiap minggu. Gabung ke grup WhatsApp Speaking English Community — link Meet terbaru dibagikan di sana setiap Sabtu menjelang jam 20:15 WIB!",
       joinMeetWaCta: "Buka Grup WhatsApp untuk Link Meet ↗",
-      joinMeetHostHint: "Jadi host malam ini? Tempel link Meet minggu ini ⚙"
+      joinMeetHostHint: "Jadi host malam ini? Tempel link Meet minggu ini ⚙",
+      mobilePrepCta: "Pelajari Flashcard",
+      mobileWaCta: "Gabung Grup WA"
     }
   };
 
@@ -328,6 +350,7 @@
 
     archiveSearch: "",
     archiveFilter: "all",
+    archiveExpanded: false,
 
     vocabMode: "flip",
     cardOrder: [],
@@ -579,6 +602,7 @@
     if (!topic) return;
 
     $("heroCardNumber").textContent = topic.cardNumber || "#";
+    $("heroCardLevel").textContent = topic.level || "B1-B2";
     $("heroCardTitle").textContent = topic.title;
     $("heroCardIcon").textContent = topic.icon || "💬";
     renderQuestionsListIntoUl($("heroCardQuestions"), state.activeQuestions);
@@ -1149,36 +1173,85 @@
 
     $("archiveCountText").textContent = filtered.length + " topics";
     var grid = $("archiveGrid");
+    var expandWrap = $("archiveExpandWrap");
+    var expandBtn = $("archiveExpandBtn");
 
     if (!filtered.length) {
       grid.innerHTML = '<div class="card-surface" style="padding:1.5rem;grid-column:1/-1;text-align:center;">No topics match your search.</div>';
+      if (expandWrap) expandWrap.hidden = true;
       return;
     }
 
-    grid.innerHTML = filtered
+    var defaultLimit = window.innerWidth < 768 ? 4 : 8;
+    var isSearching = Boolean(q);
+    var shouldPaginate = !isSearching && !state.archiveExpanded && filtered.length > defaultLimit;
+    var visibleList = shouldPaginate ? filtered.slice(0, defaultLimit) : filtered;
+
+    if (expandWrap && expandBtn) {
+      if (isSearching || filtered.length <= defaultLimit) {
+        expandWrap.hidden = true;
+      } else {
+        expandWrap.hidden = false;
+        var remaining = filtered.length - defaultLimit;
+        if (state.archiveExpanded) {
+          expandBtn.textContent = state.lang === "id" ? "Tampilkan Lebih Sedikit ↑" : "Show Fewer Topics ↑";
+        } else {
+          expandBtn.textContent =
+            state.lang === "id"
+              ? "Lihat Semua " + filtered.length + " Topik (" + remaining + " lainnya) ↓"
+              : "View All " + filtered.length + " Topics (" + remaining + " more) ↓";
+        }
+      }
+    }
+
+    grid.innerHTML = visibleList
       .map(function (t) {
         var isActive = t.id === state.activeTopicId;
         var isUsed = state.usedTopicIds.indexOf(t.id) !== -1;
         var vocabCount = getTopicVocab(t).length;
         return (
-          '<article class="archive-card' + (isActive ? " is-active" : "") + '">' +
+          '<article class="archive-card' +
+          (isActive ? " is-active" : "") +
+          '" data-load-topic="' +
+          escapeHtml(t.id) +
+          '" role="button" tabindex="0" aria-label="Load topic ' +
+          escapeHtml(t.title) +
+          '">' +
           "<div>" +
           '<div class="ac-top">' +
-          '<span class="ac-num mono">' + escapeHtml(t.cardNumber) + "</span>" +
-          '<span class="ac-icon">' + escapeHtml(t.icon || "💬") + "</span>" +
+          '<div style="display:flex;align-items:center;gap:0.4rem;">' +
+          '<span class="ac-num mono">' +
+          escapeHtml(t.cardNumber) +
+          "</span>" +
+          (isActive ? '<span class="ac-active-pill">Active ✓</span>' : "") +
           "</div>" +
-          '<h3 class="ac-title">' + escapeHtml(t.title) + "</h3>" +
-          '<p class="ac-title-id">' + escapeHtml(t.titleId || "") + "</p>" +
-          '<div class="ac-tags">' +
-          '<span class="ac-tag">' + escapeHtml(t.level) + "</span>" +
-          '<span class="ac-tag">' + vocabCount + " cards</span>" +
-          (t.hasYouTube ? '<span class="ac-tag yt">▶ YouTube</span>' : "") +
-          (isUsed ? '<span class="ac-tag">✓ Used</span>' : "") +
+          '<span class="ac-icon">' +
+          escapeHtml(t.icon || "💬") +
+          "</span>" +
           "</div>" +
+          '<h3 class="ac-title">' +
+          escapeHtml(t.title) +
+          "</h3>" +
+          '<p class="ac-title-id">' +
+          escapeHtml(t.titleId || "") +
+          "</p>" +
           "</div>" +
-          '<button type="button" class="btn btn-secondary btn-sm" data-load-topic="' + escapeHtml(t.id) + '">' +
-          (isActive ? "Active Topic ✓" : "Load Topic & Flashcards") +
-          "</button>" +
+          '<div class="ac-footer">' +
+          '<div class="ac-meta">' +
+          '<span class="mono">' +
+          escapeHtml(t.level) +
+          "</span>" +
+          "<span>·</span>" +
+          "<span>" +
+          vocabCount +
+          " cards</span>" +
+          (t.hasYouTube ? '<span>·</span><span class="ac-yt">▶ YouTube</span>' : "") +
+          (isUsed ? "<span>· ✓ Used</span>" : "") +
+          "</div>" +
+          '<span class="ac-load-link">' +
+          (isActive ? "Loaded" : "Load →") +
+          "</span>" +
+          "</div>" +
           "</article>"
         );
       })
@@ -1324,6 +1397,7 @@
     }
     updateCountdown();
     renderGeneratorWorkspace();
+    if (state.activeTopicId) renderArchive();
   }
 
   /* ---------- Event Wiring ---------- */
@@ -1369,8 +1443,12 @@
       $("flashcards").scrollIntoView({ behavior: "smooth" });
     });
 
+    $("mobilePrepBtn").addEventListener("click", function () {
+      $("flashcards").scrollIntoView({ behavior: "smooth" });
+    });
+    $("mobileWaBtn").addEventListener("click", handleJoinWhatsApp);
+
     $("heroCalendarBtn").addEventListener("click", openGoogleCalendar);
-    $("heroHostBtn").addEventListener("click", openHostMode);
     $("openHostModeBtn").addEventListener("click", openHostMode);
 
     $("heroShuffleBtn").addEventListener("click", generateRandomTopic);
@@ -1385,7 +1463,6 @@
       });
     }
 
-    $("heroDownloadPngBtn").addEventListener("click", triggerPngExport);
     $("downloadCardPngBtn").addEventListener("click", triggerPngExport);
 
     $("heroCopyWaBtn").addEventListener("click", copyWhatsAppAnnouncement);
@@ -1660,12 +1737,37 @@
     });
 
     $("archiveGrid").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-load-topic]");
-      if (!btn) return;
-      var id = btn.getAttribute("data-load-topic");
+      var card = e.target.closest("[data-load-topic]");
+      if (!card) return;
+      var id = card.getAttribute("data-load-topic");
       loadTopic(id, true);
-      $("generator").scrollIntoView({ behavior: "smooth" });
+      $("flashcards").scrollIntoView({ behavior: "smooth" });
       showToast("Loaded topic & vocabulary flashcards!");
+    });
+
+    $("archiveGrid").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest("[data-load-topic]");
+      if (!card) return;
+      e.preventDefault();
+      var id = card.getAttribute("data-load-topic");
+      loadTopic(id, true);
+      $("flashcards").scrollIntoView({ behavior: "smooth" });
+      showToast("Loaded topic & vocabulary flashcards!");
+    });
+
+    $("archiveExpandBtn").addEventListener("click", function () {
+      state.archiveExpanded = !state.archiveExpanded;
+      renderArchive();
+    });
+
+    var lastMobile = window.innerWidth < 768;
+    window.addEventListener("resize", function () {
+      var nowMobile = window.innerWidth < 768;
+      if (nowMobile !== lastMobile) {
+        lastMobile = nowMobile;
+        if (!state.archiveExpanded) renderArchive();
+      }
     });
 
     // Host Presenter Mode events
@@ -1793,6 +1895,37 @@
     });
   }
 
+  function initScrollReveal() {
+    var nodes = document.querySelectorAll("[data-reveal]");
+    if (!nodes.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    nodes.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
+
   /* ---------- Init ---------- */
   function init() {
     var cfg = getEffectiveConfig();
@@ -1809,6 +1942,7 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    initScrollReveal();
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.getVoices();
